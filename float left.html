@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Float Left Responsive Image</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    img {
+      float: left;
+      width: 40%;
+      max-width: 300px;
+      height: auto;
+      margin: 0 15px 15px 0;
+      border: 4px solid #007BFF;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .clearfix::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    @media (max-width: 600px) {
+      img {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 auto 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clearfix">
+    <img src="IMG-20240927-WA0035.jpg" alt="Left Floated Image">
+    <p>
+      This is a responsive image floated to the left. It has a colored border, rounded corners, and a shadow.
+      On smaller screens (like mobile devices), it automatically adjusts its size and moves above the text.
+      You can use this layout for blogs, articles, or any web page that needs styled content with images.
+    </p>
+  </div>
+
+</body>
+</html>

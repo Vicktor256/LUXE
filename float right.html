@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Float Right Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    img {
+      float: right;
+      margin: 0 0 15px 15px;
+      width: 300px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .clearfix::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clearfix">
+    <img src="IMG-20240422-WA0041.jpg" alt="Right Floated Image">
+    <p> Lorem ipsum dolor sit amet consectetur adipisicing elit.<br><b>Bold</b> Iusto ut nostrum harum deserunt itaque ratione incidunt illo <i>italic</i>magnam. Rerum ipsa debitis ex qui minima fugit dolorum accusamus culpa amet iure?
+        </p> 
+    </details>
+    <div>
+  <p>
+    Lorem ipsum dolor sit, amet consectetur<u>underline</u> adipisicing elit. Illo dolor placeat amet ullam et necessitatibus ipsa assumenda quo doloremque quisquam vel nihil similique temporibus doloribus sed fuga, nisi possimus vitae!
+  </p> 
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est possimus amet maiores magnam vero suscipit culpa laudantium, sint ullam blanditiis dolores numquam, cum optio molestiae odit in rerum neque? Iure.
+  </p>
+      This paragraph wraps around the image, which is floated to the right.
+      You can add as much text as you want here. The float allows the image to stay on one side,
+      while the text fills the remaining space. This is commonly used in news articles and blogs.
+    </p>
+  </div>
+
+</body>
+</html>

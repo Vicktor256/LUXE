@@ -1,0 +1,20 @@
+body {
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 15px;
+  max-width: 400px; /*  Constraining width */
+  margin: 0 auto; /*  Center horizontally */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}

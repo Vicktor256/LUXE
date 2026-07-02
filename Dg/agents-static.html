@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meet Our Agents | LuxeNest Realty</title>
+    <meta
+      name="description"
+      content="Meet the LuxeNest Realty team — experienced luxury real estate consultants serving Lagos, Abuja and beyond."
+    />
+    <link rel="stylesheet" href="./src.css" />
+    <style>
+      /* Minimal fallbacks so the page is readable even if Tailwind build isn’t present. */
+      .container-px {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      @media (min-width: 768px) {
+        .container-px {
+          padding-left: 2.5rem;
+          padding-right: 2.5rem;
+        }
+      }
+      body {
+        margin: 0;
+      }
+      img {
+        max-width: 100%;
+      }
+      .grid {
+        display: grid;
+      }
+      .gap-8 {
+        gap: 2rem;
+      }
+      .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lg\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @media (max-width: 767px) {
+        .md\:grid-cols-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 1023px) {
+        .lg\:grid-cols-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      /* Basic utility replacements */
+      .bg-primary {
+        background: var(--primary);
+      }
+      .text-primary-foreground {
+        color: var(--primary-foreground);
+      }
+      .bg-secondary\/60 {
+        background: color-mix(in srgb, var(--secondary) 60%, transparent);
+      }
+      .text-muted-foreground {
+        color: var(--muted-foreground);
+      }
+      .text-gold {
+        color: var(--gold);
+      }
+      .bg-card {
+        background: var(--card);
+      }
+      .border-border {
+        border-color: var(--border);
+      }
+      .rounded-2xl,
+      .rounded-3xl {
+        border-radius: 1rem;
+      }
+      .p-6 {
+        padding: 1.5rem;
+      }
+      .mt-4 {
+        margin-top: 1rem;
+      }
+      .mt-3 {
+        margin-top: 0.75rem;
+      }
+      .mt-2 {
+        margin-top: 0.5rem;
+      }
+      .mt-6 {
+        margin-top: 1.5rem;
+      }
+      .mt-14 {
+        margin-top: 3.5rem;
+      }
+      .py-14 {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+      .py-16 {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+      .aspect-square {
+        aspect-ratio: 1 / 1;
+      }
+      .overflow-hidden {
+        overflow: hidden;
+      }
+      .shadow-card {
+        box-shadow: var(--shadow-card);
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: var(--card);
+        box-shadow: var(--shadow-card);
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+      .eyebrow {
+        font-family: var(--font-sans);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+      .btn.gold {
+        background: var(--gold);
+        color: var(--gold-foreground);
+        border-color: transparent;
+      }
+      .btn.outline {
+        background: transparent;
+        color: var(--foreground);
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="bg-primary text-primary-foreground">
+      <div class="container-px mx-auto" style="max-width: 80rem;">
+        <div class="py-14">
+          <div class="eyebrow">The team</div>
+          <h1 style="margin: 0.5rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.75rem);">
+            Meet Our Agents
+          </h1>
+          <p style="margin: 1rem 0 0; max-width: 32rem; opacity: 0.9;">
+            Discreet, knowledgeable and relentlessly committed to your interests.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 4rem 0;">
+      <div class="container-px mx-auto" style="max-width: 80rem;">
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Static agents derived from ts.ts -->
+          <article class="card">
+            <div class="aspect-square overflow-hidden">
+              <img src="./assets/agent-1.jpg" alt="Amara Okafor" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.5rem;">Amara Okafor</h2>
+              <p class="text-gold" style="margin: 0.75rem 0 0; font-weight: 600; font-size: 0.875rem;">Principal Partner &amp; CEO</p>
+              <p class="text-muted-foreground" style="margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.6;">
+                With over 15 years brokering Lagos' most coveted addresses, Amara has closed landmark deals across Banana Island and Ikoyi. She leads LuxeNest with an obsession for discretion and detail.
+              </p>
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 1.5rem; justify-content: space-between;">
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">48 listings</span>
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">15 yrs</span>
+              </div>
+
+              <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                <a class="btn gold" href="https://wa.me/2348012345678?text=Hello%20Amara%20Okafor%2C%20I'd%20like%20to%20speak%20with%20you%20about%20a%20property." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn outline" href="tel:%2B2348012345678">Call</a>
+                <a class="btn outline" href="mailto:amara@luxenest.ng">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="aspect-square overflow-hidden">
+              <img src="./assets/agent-2.jpg" alt="Tunde Adeyemi" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.5rem;">Tunde Adeyemi</h2>
+              <p class="text-gold" style="margin: 0.75rem 0 0; font-weight: 600; font-size: 0.875rem;">Head of Luxury Sales</p>
+              <p class="text-muted-foreground" style="margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.6;">
+                Tunde specialises in waterfront and smart-home properties across Victoria Island and Lekki. His clients value his sharp negotiation and deep market intelligence.
+              </p>
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 1.5rem; justify-content: space-between;">
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">37 listings</span>
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">11 yrs</span>
+              </div>
+
+              <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                <a class="btn gold" href="https://wa.me/2348012345678?text=Hello%20Tunde%20Adeyemi%2C%20I'd%20like%20to%20speak%20with%20you%20about%20a%20property." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn outline" href="tel:%2B2348023456789">Call</a>
+                <a class="btn outline" href="mailto:tunde@luxenest.ng">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="aspect-square overflow-hidden">
+              <img src="./assets/agent-3.jpg" alt="Chiamaka Eze" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.5rem;">Chiamaka Eze</h2>
+              <p class="text-gold" style="margin: 0.75rem 0 0; font-weight: 600; font-size: 0.875rem;">Senior Property Consultant</p>
+              <p class="text-muted-foreground" style="margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.6;">
+                Covering Abuja's prestige neighbourhoods of Maitama and Asokoro, Chiamaka pairs first-time luxury buyers and investors with homes that hold their value.
+              </p>
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 1.5rem; justify-content: space-between;">
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">29 listings</span>
+                <span class="text-muted-foreground" style="font-size: 0.875rem;">8 yrs</span>
+              </div>
+
+              <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                <a class="btn gold" href="https://wa.me/2348012345678?text=Hello%20Chiamaka%20Eze%2C%20I'd%20like%20to%20speak%20with%20you%20about%20a%20property." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn outline" href="tel:%2B2348034567890">Call</a>
+                <a class="btn outline" href="mailto:chiamaka@luxenest.ng">Email</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top: 3.5rem; border-radius: 1.5rem; padding: 2.5rem 2.5rem; text-align: center; background: color-mix(in srgb, var(--secondary) 60%, transparent);">
+          <h2 style="margin: 0; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem);">Want to join our team?</h2>
+          <p class="text-muted-foreground" style="margin: 0.5rem auto 0; max-width: 32rem;">
+            We're always looking for exceptional consultants who share our standard of excellence.
+          </p>
+          <div style="margin-top: 1.5rem; display: inline-block;">
+            <a class="btn gold" href="./Contact.txt">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Float Left and Right with Responsive Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border: 3px solid #555;
+      border-radius: 10px;
+    }
+
+    .float-left {
+      float: left;
+      width: 40%;
+      margin: 0 20px 20px 0;
+    }
+
+    .float-right {
+      float: right;
+      width: 40%;
+      margin: 0 0 20px 20px;
+    }
+
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    @media (max-width: 768px) {
+      .float-left,
+      .float-right {
+        float: none;
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clearfix">
+    <img src="IMG-20240513-WA0017.jpg" alt="Image on Left" class="float-left">
+    <img src="IMG-20240513-WA0005.jpg" alt="Image on Right" class="float-right">
+    <p>
+      This is a paragraph of text that wraps around two images. The first image is floated to the left, and the second image is floated to the right.
+      Both images have borders, rounded corners, and spacing from the text. When the screen size is smaller (like on phones), the layout becomes responsive
+      and stacks the images vertically instead of side by side. This technique is great for blog layouts, news articles, or image/text combinations.
+    </p>
+    <p>
+      Add more paragraphs here to see the wrapping effect in action. Using floats like this allows for classic column-style layouts, while modern CSS techniques
+      like flexbox or grid offer even more control. However, floats are still very useful for simple image-and-text combinations like this.
+    </p>
+  </div>
+
+</body>
+</html>

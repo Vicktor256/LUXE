@@ -1,0 +1,22 @@
+src/components/WhatsAppButton.tsx
+import { MessageCircle } from "lucide-react";
+import { COMPANY } from "@/lib/data";
+export function WhatsAppButton() {
+  const href = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+    "Hello LuxeNest Realty, I'd like to enquire about a property.",
+  )}`;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      className="group fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-[var(--shadow-elegant)] transition-transform hover:scale-105"
+    >
+      <MessageCircle className="h-6 w-6" fill="currentColor" />
+      <span className="hidden max-w-0 overflow-hidden text-sm font-semibold transition-all group-hover:max-w-[140px] sm:inline">
+        Chat with us
+      </span>
+    </a>
+  );
+}

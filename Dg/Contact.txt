@@ -1,0 +1,164 @@
+src/routes/contact.tsx
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { MapPin, Phone, Mail, MessageCircle, Clock, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { COMPANY } from "@/lib/data";
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact Us | LuxeNest Realty" },
+      {
+        name: "description",
+        content:
+          "Get in touch with LuxeNest Realty to book a private viewing or speak with a luxury property specialist in Lagos or Abuja.",
+      },
+    ],
+  }),
+  component: ContactPage,
+});
+function ContactPage() {
+  const [sent, setSent] = useState(false);
+  const wa = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+    "Hello LuxeNest Realty, I'd like to make an enquiry.",
+  )}`;
+  return (
+    <div>
+      <section className="bg-primary text-primary-foreground">
+        <div className="container-px mx-auto max-w-7xl py-14">
+          <span className="eyebrow">Get in touch</span>
+          <h1 className="mt-2 font-display text-4xl text-primary-foreground md:text-6xl">
+            Let's find your dream home
+          </h1>
+          <p className="mt-3 max-w-xl text-primary-foreground/80">
+            Book a private viewing or speak with one of our luxury specialists today.
+          </p>
+        </div>
+      </section>
+      <section className="container-px mx-auto max-w-7xl py-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_420px]">
+          {/* Form */}
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-card)]">
+            {sent ? (
+              <div className="grid place-items-center py-16 text-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-gold/20">
+                  <Check className="h-8 w-8 text-gold-foreground" />
+                </span>
+                <h2 className="mt-5 font-display text-3xl">Thank you!</h2>
+                <p className="mt-2 max-w-sm text-muted-foreground">
+                  Your message has been received. A LuxeNest specialist will be in touch within 24 hours.
+                </p>
+                <Button variant="outline" className="mt-6" onClick={() => setSent(false)}>
+                  Send another message
+                </Button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSent(true);
+                }}
+                className="space-y-5"
+              >
+                <h2 className="font-display text-2xl">Send us a message</h2>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Input label="Full name" name="name" required placeholder="e.g. Adaeze Nwosu" />
+                  <Input label="Phone" name="phone" type="tel" required placeholder="+234 …" />
+                </div>
+                <Input label="Email" name="email" type="email" required placeholder="you@example.com" />
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium">I'm interested in</label>
+                  <select
+                    name="interest"
+                    className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-gold"
+                  >
+                    <option>Buying a property</option>
+                    <option>Renting a property</option>
+                    <option>Selling my property</option>
+                    <option>Investment advice</option>
+                    <option>General enquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium">Message</label>
+                  <textarea
+                    name="message"
+                    rows={5}
+                    required
+                    placeholder="Tell us what you're looking for…"
+                    className="w-full rounded-lg border border-border bg-background p-3 text-sm outline-none focus:border-gold"
+                  />
+                </div>
+                <Button type="submit" variant="gold" size="lg" className="w-full">
+                  Send Message
+                </Button>
+              </form>
+            )}
+          </div>
+          {/* Info */}
+          <div className="space-y-4">
+            <InfoCard icon={MapPin} title="Visit our office">
+              {COMPANY.address}
+            </InfoCard>
+            <InfoCard icon={Phone} title="Call us">
+              <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className="hover:text-gold">
+                {COMPANY.phone}
+              </a>
+            </InfoCard>
+            <InfoCard icon={Mail} title="Email us">
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-gold">
+                {COMPANY.email}
+              </a>
+            </InfoCard>
+            <InfoCard icon={Clock} title="Office hours">
+              Mon – Fri: 9am – 6pm · Sat: 10am – 4pm
+            </InfoCard>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-6 py-4 font-semibold text-white shadow-[var(--shadow-card)] transition-transform hover:scale-[1.02]"
+            >
+              <MessageCircle className="h-5 w-5" fill="currentColor" /> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+function Input({
+  label,
+  ...props
+}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-sm font-medium">{label}</label>
+      <input
+        {...props}
+        className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-gold"
+      />
+    </div>
+  );
+}
+function InfoCard({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: React.ElementType;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary">
+        <Icon className="h-5 w-5 text-gold" />
+      </span>
+      <div>
+        <p className="font-semibold">{title}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">{children}</p>
+      </div>
+    </div>
+  );
+}

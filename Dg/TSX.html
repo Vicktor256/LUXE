@@ -1,0 +1,98 @@
+src/routes/about.tsx
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Target, Eye, Heart, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import aboutImg from "@/assets/property-5.jpg";
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About Us | LuxeNest Realty" },
+      {
+        name: "description",
+        content:
+          "Since 2011 LuxeNest Realty has set the standard for luxury real estate in Nigeria — discretion, integrity and an unrivalled portfolio.",
+      },
+    ],
+  }),
+  component: AboutPage,
+});
+const values = [
+  { icon: ShieldCheck, title: "Integrity", desc: "Verified titles and honest counsel on every transaction." },
+  { icon: Heart, title: "Discretion", desc: "Your privacy is sacred. We handle every deal with the utmost confidentiality." },
+  { icon: Target, title: "Excellence", desc: "We accept nothing less than the finest homes and finest service." },
+  { icon: Eye, title: "Insight", desc: "Deep local market intelligence that protects and grows your investment." },
+];
+function AboutPage() {
+  return (
+    <div>
+      <section className="bg-primary text-primary-foreground">
+        <div className="container-px mx-auto max-w-7xl py-14">
+          <span className="eyebrow">Our story</span>
+          <h1 className="mt-2 font-display text-4xl text-primary-foreground md:text-6xl">
+            About LuxeNest Realty
+          </h1>
+          <p className="mt-3 max-w-2xl text-primary-foreground/80">
+            Nigeria's address for extraordinary living.
+          </p>
+        </div>
+      </section>
+      <section className="container-px mx-auto max-w-7xl py-16">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl shadow-[var(--shadow-elegant)]">
+            <img
+              src={aboutImg}
+              alt="Luxury interior representing LuxeNest standard"
+              loading="lazy"
+              width={1024}
+              height={768}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <span className="eyebrow">Est. 2011</span>
+            <h2 className="mt-2 font-display text-4xl">A name trusted by Nigeria's finest</h2>
+            <div className="mt-5 space-y-4 text-muted-foreground">
+              <p>
+                LuxeNest Realty was founded with a single conviction: that buying a luxury home
+                should feel as exceptional as the home itself. For over a decade we have brokered
+                some of the most significant residential transactions across Lagos and Abuja.
+              </p>
+              <p>
+                From waterfront estates on Banana Island to sky-high penthouses in Ikoyi, our
+                portfolio represents the very best of Nigerian real estate — and our clients
+                represent its most discerning buyers, investors and families.
+              </p>
+              <p>
+                What sets us apart is not just our listings, but our standard of care: rigorous due
+                diligence, unwavering discretion, and a white-glove experience from first viewing to
+                final handover.
+              </p>
+            </div>
+            <Button asChild variant="gold" className="mt-7">
+              <Link to="/properties">Explore our portfolio</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="bg-secondary/60">
+        <div className="container-px mx-auto max-w-7xl py-16">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="eyebrow">What we stand for</span>
+            <h2 className="mt-2 font-display text-4xl">Our values</h2>
+          </div>
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <div key={v.title} className="rounded-2xl border border-border bg-card p-7 text-center">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary">
+                  <v.icon className="h-7 w-7 text-gold" />
+                </div>
+                <h3 className="mt-4 font-display text-xl">{v.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

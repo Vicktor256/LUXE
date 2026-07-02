@@ -1,0 +1,220 @@
+src/routes/properties.$id.tsx
+import { createFileRoute, Link, useRouter, notFound } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  BedDouble,
+  Bath,
+  Maximize,
+  MapPin,
+  Check,
+  Phone,
+  Mail,
+  ArrowLeft,
+  MessageCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getProperty, getAgent, formatNaira, COMPANY } from "@/lib/data";
+export const Route = createFileRoute("/properties/$id")({
+  loader: ({ params }) => {
+    const property = getProperty(params.id);
+    if (!property) throw notFound();
+    return { property };
+  },
+  head: ({ loaderData }) => {
+    const p = loaderData?.property;
+    return {
+      meta: p
+        ? [
+            { title: `${p.title} | LuxeNest Realty` },
+            { name: "description", content: p.description.slice(0, 155) },
+            { property: "og:title", content: `${p.title} | LuxeNest Realty` },
+            { property: "og:description", content: p.description.slice(0, 155) },
+            { property: "og:image", content: p.image },
+            { name: "twitter:image", content: p.image },
+          ]
+        : [{ title: "Property | LuxeNest Realty" }],
+    };
+  },
+  component: PropertyDetail,
+  errorComponent: PropertyError,
+  notFoundComponent: PropertyNotFound,
+});
+function PropertyDetail() {
+  const { property } = Route.useLoaderData();
+  const agent = getAgent(property.agentId);
+  const [active, setActive] = useState(0);
+  const waHref = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+    `Hello LuxeNest, I'm interested in "${property.title}" (${formatNaira(property.price)}).`,
+  )}`;
+  return (
+    <div className="container-px mx-auto max-w-7xl py-10">
+      <Link
+        to="/properties"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" /> Back to listings
+      </Link>
+      {/* Gallery */}
+      <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src={property.gallery[active]}
+            alt={property.title}
+            width={1024}
+            height={768}
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+          {property.gallery.map((g, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              className={`overflow-hidden rounded-xl border-2 transition-colors ${
+                active === i ? "border-gold" : "border-transparent"
+              }`}
+            >
+              <img
+                src={g}
+                alt={`${property.title} view ${i + 1}`}
+                loading="lazy"
+                width={400}
+                height={300}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px]">
+        {/* Main */}
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-gold-foreground">
+              {property.status}
+            </span>
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+              {property.type}
+            </span>
+          </div>
+          <h1 className="mt-4 font-display text-4xl md:text-5xl">{property.title}</h1>
+          <p className="mt-2 flex items-center gap-1.5 text-muted-foreground">
+            <MapPin className="h-4 w-4 text-gold" />
+            {property.location}, {property.city}
+          </p>
+          <p className="mt-5 font-display text-4xl font-semibold text-primary">
+            {formatNaira(property.price)}
+            {property.status === "For Rent" && (
+              <span className="text-base font-normal text-muted-foreground">/year</span>
+            )}
+          </p>
+          <div className="mt-6 grid grid-cols-3 gap-4 rounded-xl border border-border bg-card p-5">
+            <div className="flex flex-col items-center gap-1 text-center">
+              <BedDouble className="h-6 w-6 text-gold" />
+              <span className="font-semibold">{property.beds}</span>
+              <span className="text-xs text-muted-foreground">Bedrooms</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 border-x border-border text-center">
+              <Bath className="h-6 w-6 text-gold" />
+              <span className="font-semibold">{property.baths}</span>
+              <span className="text-xs text-muted-foreground">Bathrooms</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 text-center">
+              <Maximize className="h-6 w-6 text-gold" />
+              <span className="font-semibold">{property.area}</span>
+              <span className="text-xs text-muted-foreground">m²</span>
+            </div>
+          </div>
+          <h2 className="mt-10 font-display text-2xl">Description</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{property.description}</p>
+          <h2 className="mt-8 font-display text-2xl">Features & Amenities</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {property.features.map((f) => (
+              <li key={f} className="flex items-center gap-2.5 text-sm">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-gold/20">
+                  <Check className="h-3.5 w-3.5 text-gold-foreground" />
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* Sidebar */}
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          {agent && (
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+              <div className="flex items-center gap-4">
+                <img
+                  src={agent.image}
+                  alt={agent.name}
+                  loading="lazy"
+                  width={768}
+                  height={768}
+                  className="h-16 w-16 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-display text-xl">{agent.name}</p>
+                  <p className="text-sm text-gold">{agent.role}</p>
+                </div>
+              </div>
+              <div className="mt-5 space-y-2">
+                <Button asChild variant="gold" className="w-full">
+                  <a href={waHref} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> WhatsApp Enquiry
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <a href={`tel:${agent.phone.replace(/\s/g, "")}`}>
+                    <Phone className="h-4 w-4" /> Call Agent
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <a href={`mailto:${agent.email}`}>
+                    <Mail className="h-4 w-4" /> Email
+                  </a>
+                </Button>
+              </div>
+              <div className="mt-5 border-t border-border pt-4">
+                <Button asChild variant="default" className="w-full">
+                  <Link to="/contact">Book a Private Viewing</Link>
+                </Button>
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}
+function PropertyNotFound() {
+  return (
+    <div className="container-px mx-auto grid max-w-7xl place-items-center py-28 text-center">
+      <h1 className="font-display text-4xl">Property not found</h1>
+      <p className="mt-3 text-muted-foreground">
+        This listing may have been sold or removed.
+      </p>
+      <Button asChild variant="gold" className="mt-6">
+        <Link to="/properties">Browse all properties</Link>
+      </Button>
+    </div>
+  );
+}
+function PropertyError({ error, reset }: { error: Error; reset: () => void }) {
+  const router = useRouter();
+  return (
+    <div className="container-px mx-auto grid max-w-7xl place-items-center py-28 text-center">
+      <h1 className="font-display text-3xl">Something went wrong</h1>
+      <p className="mt-3 text-muted-foreground">{error.message}</p>
+      <Button
+        variant="gold"
+        className="mt-6"
+        onClick={() => {
+          router.invalidate();
+          reset();
+        }}
+      >
+        Try again
+      </Button>
+    </div>
+  );
+}
